@@ -1,4 +1,4 @@
-const CACHE_NAME = "ai-expense-tracker-v1.2-four-page-layout";
+const CACHE_NAME = "ai-expense-tracker-v1.2-batch-entry";
 const STATIC_ASSETS = ["/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/favicon.ico", "/expense-coin-case.png"];
 
 self.addEventListener("install", (event) => {
@@ -16,7 +16,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
 
-  if (url.pathname.startsWith("/_next/static/") || STATIC_ASSETS.includes(url.pathname)) {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/ocr/v7/") || STATIC_ASSETS.includes(url.pathname)) {
     event.respondWith(caches.match(request).then((cached) => cached ?? fetch(request).then((response) => {
       if (response.ok) void caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
       return response;

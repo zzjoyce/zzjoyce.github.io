@@ -1,4 +1,4 @@
-const CACHE_NAME = "ai-expense-tracker-v1.2-batch-entry";
+const CACHE_NAME = "ai-expense-tracker-v1.2-ledger-data";
 const STATIC_ASSETS = ["/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/favicon.ico", "/expense-coin-case.png"];
 
 self.addEventListener("install", (event) => {
